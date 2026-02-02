@@ -9,6 +9,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import Swal from "sweetalert2";
 
 const CVUploadForm = () => {
   const [formData, setFormData] = useState({
@@ -25,6 +26,10 @@ const CVUploadForm = () => {
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("idle"); // idle, success, error
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+
+  // Honeypot fields for spam protection (should remain empty)
+  const [honeypot, setHoneypot] = useState("");
+  const [website, setWebsite] = useState("");
 
   const degreeOptions = [
     {
@@ -66,38 +71,108 @@ const CVUploadForm = () => {
     setDragActive(false);
     if (e.dataTransfer.files && e.dataTransfer.files[0]) {
       const file = e.dataTransfer.files[0];
-      if (file.type === "application/pdf") {
-        setFormData({ ...formData, cv: file });
-        setFileName(file.name);
-      } else {
-        alert("Please upload a PDF file only.");
+
+      if (file.type !== "application/pdf") {
+        Swal.fire({
+          icon: "error",
+          title: "Invalid File",
+          text: "Please upload a PDF file only.",
+        });
+        return;
       }
+
+      if (file.size > 3 * 1024 * 1024) {
+        Swal.fire({
+          icon: "error",
+          title: "File Too Large",
+          text: "File size must be less than 3MB.",
+        });
+        return;
+      }
+
+      setFormData({ ...formData, cv: file });
+      setFileName(file.name);
     }
   };
 
   const handleChange = (e) => {
     if (e.target.name === "cv") {
       const file = e.target.files[0];
-      if (file && file.type === "application/pdf") {
+      if (file) {
+        if (file.type !== "application/pdf") {
+          Swal.fire({
+            icon: "error",
+            title: "Invalid File",
+            text: "Please upload a PDF file only.",
+          });
+          e.target.value = null; // Reset input
+          return;
+        }
+
+        if (file.size > 3 * 1024 * 1024) {
+          Swal.fire({
+            icon: "error",
+            title: "File Too Large",
+            text: "File size must be less than 3MB.",
+          });
+          e.target.value = null; // Reset input
+          return;
+        }
+
         setFormData({ ...formData, cv: file });
         setFileName(file.name);
-      } else {
-        alert("Please upload a PDF file only.");
       }
     } else {
       setFormData({ ...formData, [e.target.name]: e.target.value });
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    // Simulate API call
-    setTimeout(() => {
+    setStatus("idle");
+
+    try {
+      const submitData = new FormData();
+      submitData.append("fullName", formData.fullName);
+      submitData.append("email", formData.email);
+      submitData.append("phone", formData.phone);
+      submitData.append("university", formData.university);
+      submitData.append("degree", formData.degree);
+      submitData.append("cv", formData.cv);
+
+      // Honeypot fields (for spam detection on server)
+      submitData.append("_honeypot", honeypot);
+      submitData.append("_website", website);
+
+      const res = await fetch("/api/applications", {
+        method: "POST",
+        body: submitData,
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        setStatus("success");
+      } else {
+        setStatus("error");
+        Swal.fire({
+          icon: "error",
+          title: "Submission Failed",
+          text: data.message || "Failed to submit application",
+        });
+      }
+    } catch (error) {
+      console.error("Submission error:", error);
+      setStatus("error");
+      Swal.fire({
+        icon: "error",
+        title: "Error",
+        text: "An error occurred. Please try again.",
+      });
+    } finally {
       setLoading(false);
-      setStatus("success");
-      // Reset form after a delay if needed
-    }, 2000);
+    }
   };
 
   return (
@@ -153,6 +228,30 @@ const CVUploadForm = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-8">
+                {/* Honeypot Fields - Hidden from users, visible to bots */}
+                <div className="absolute -left-[9999px]" aria-hidden="true">
+                  <label htmlFor="_honeypot">Leave this empty</label>
+                  <input
+                    type="text"
+                    id="_honeypot"
+                    name="_honeypot"
+                    value={honeypot}
+                    onChange={(e) => setHoneypot(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                  <label htmlFor="_website">Website</label>
+                  <input
+                    type="text"
+                    id="_website"
+                    name="_website"
+                    value={website}
+                    onChange={(e) => setWebsite(e.target.value)}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
+
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                   {/* Full Name */}
                   <div className="space-y-2">

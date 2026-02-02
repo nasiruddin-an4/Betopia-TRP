@@ -1,10 +1,43 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2, GraduationCap, Zap, BookOpen } from "lucide-react";
 
 const Criteria = () => {
+  const [content, setContent] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchContent = async () => {
+      try {
+        const res = await fetch("/api/content/criteria");
+        const data = await res.json();
+        if (data.success) {
+          setContent(data.data);
+        }
+      } catch (err) {
+        console.error("Failed to fetch criteria:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchContent();
+  }, []);
+
+  // Default requirements
+  const defaultRequirements = [
+    "BSc in Computer Science or relevant technical field",
+    "Fresh graduates or students in their final academic semester",
+    "Exceptional logical reasoning & analytical capabilities",
+    "Strong grasp of Data Structures and Algorithm fundamentals",
+    "High proficiency in at least one modern programming stack",
+    "Commitment to ownership and professional accountability",
+  ];
+
+  const requirements =
+    content?.items?.map((item) => item.title) || defaultRequirements;
+
   return (
     <section className="py-32 bg-white relative overflow-hidden" id="criteria">
       {/* Subtle Background Elements */}
@@ -21,7 +54,7 @@ const Criteria = () => {
               transition={{ delay: 0.1 }}
               className="text-4xl md:text-6xl font-bold text-slate-900 mb-8 tracking-tight leading-[1.05]"
             >
-              Who are we looking for?
+              {content?.title || "Who are we looking for?"}
             </motion.h2>
 
             <motion.p
@@ -31,8 +64,8 @@ const Criteria = () => {
               transition={{ delay: 0.2 }}
               className="text-slate-500 text-lg mb-12 leading-relaxed font-medium"
             >
-              We seek high-potential innovators who are ready to push boundaries
-              and build scalable technology for the global market.
+              {content?.subtitle ||
+                "We seek high-potential innovators who are ready to push boundaries and build scalable technology for the global market."}
             </motion.p>
 
             <div className="space-y-4">
@@ -90,7 +123,7 @@ const Criteria = () => {
             transition={{ duration: 0.6 }}
             className="lg:w-1/2 w-full"
           >
-            <div className="bg-[#023333] rounded-[2rem] p-10 md:p-14 text-white shadow-2xl shadow-slate-300/50 hover:shadow-slate-400/50 transition-shadow duration-500">
+            <div className="bg-[#41bfb8] rounded-[2rem] p-10 md:p-14 text-white shadow-2xl shadow-slate-300/50 hover:shadow-slate-400/50 transition-shadow duration-500">
               <div className="flex items-center gap-5 mb-12">
                 <h3 className="text-3xl font-bold tracking-tight">
                   Minimum Requirements
@@ -98,37 +131,30 @@ const Criteria = () => {
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 mb-14">
-                {[
-                  "BSc in Computer Science or relevant technical field",
-                  "Fresh graduates or students in their final academic semester",
-                  "Exceptional logical reasoning & analytical capabilities",
-                  "Strong grasp of Data Structures and Algorithm fundamentals",
-                  "High proficiency in at least one modern programming stack",
-                  "Commitment to ownership and professional accountability",
-                ].map((req, i) => (
+                {requirements.map((req, i) => (
                   <div key={i} className="flex gap-4 items-start group">
                     <CheckCircle2
-                      className="text-emerald-500 shrink-0 mt-1 group-hover:scale-110 transition-transform"
+                      className="text-white shrink-0 mt-1 group-hover:scale-110 transition-transform"
                       size={20}
                     />
-                    <p className="text-slate-300 text-md leading-relaxed group-hover:text-white transition-colors">
+                    <p className="text-white text-md leading-relaxed group-hover:text-white transition-colors">
                       {req}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="bg-[#1A2035] rounded-xl p-8 flex gap-6 items-start border border-white/5 hover:border-white/10 transition-colors">
-                <div className="w-14 h-14 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
+              <div className="bg-slate-900/20 rounded-xl p-6 md:p-8 flex flex-col md:flex-row gap-4 md:gap-6 items-center md:items-start text-center md:text-left border border-white/5 hover:border-white/10 transition-colors">
+                <div className="w-14 h-14 rounded-full bg-slate-200 text-brand-bright-orange flex items-center justify-center shrink-0">
                   <BookOpen size={28} />
                 </div>
                 <div>
                   <h4 className="font-bold text-white mb-2 text-lg">
                     Final-Semester Students Welcome
                   </h4>
-                  <p className="text-slate-400 text-sm leading-relaxed">
-                    We value fresh talent. If you're graduating in the next 3–6
-                    months, you are encouraged to apply.
+                  <p className="text-white text-sm leading-relaxed">
+                    We value fresh talent. If you&apos;re graduating in the next
+                    3–6 months, you are encouraged to apply.
                   </p>
                 </div>
               </div>

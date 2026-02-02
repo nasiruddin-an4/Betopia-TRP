@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React from "react";
+import { motion } from "framer-motion";
 
 const companies = [
   { name: "BDcalling Academy", logo: "/logo/BDcallingAcademy@4x.png" },
@@ -22,6 +22,28 @@ const companies = [
 ];
 
 const LogoMarquee = () => {
+  const [logos, setLogos] = React.useState(companies);
+
+  React.useEffect(() => {
+    const fetchContent = async () => {
+      try {
+        const res = await fetch("/api/content/logoMarquee");
+        const data = await res.json();
+        if (data.success && data.data?.logos?.length > 0) {
+          // Normalize API data to match component structure (url -> logo)
+          const apiLogos = data.data.logos.map((l) => ({
+            name: l.name,
+            logo: l.url,
+          }));
+          setLogos(apiLogos);
+        }
+      } catch (err) {
+        console.error("Failed to fetch logo content:", err);
+      }
+    };
+    fetchContent();
+  }, []);
+
   return (
     <div className="w-full py-8 bg-white overflow-hidden relative">
       {/* Side Fades for smooth entry/exit */}
@@ -36,14 +58,15 @@ const LogoMarquee = () => {
             repeat: Infinity,
             ease: "linear",
           }}
-          className="flex gap-20 md:gap-20 items-center whitespace-nowrap shrink-0 px-10"
+          className="flex gap-5 md:gap-20 items-center whitespace-nowrap shrink-0 px-10"
         >
-          {[...companies, ...companies].map((company, index) => (
+          {/* Duplicate logos to create seamless loop */}
+          {[...logos, ...logos].map((company, index) => (
             <img
               key={index}
               src={company.logo}
               alt={company.name}
-              className="h-16 md:h-20 w-auto object-contain duration-500 cursor-pointer"
+              className="h-16 md:h-20 w-auto object-contain duration-300 cursor-pointer"
             />
           ))}
         </motion.div>

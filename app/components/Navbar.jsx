@@ -26,17 +26,12 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? "bg-white backdrop-blur-xl py-4 shadow-sm" : "bg-transparent py-6"}`}
+      className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? "bg-white backdrop-blur-xl py-2 shadow-sm" : "bg-transparent py-4"}`}
     >
       <div className="container mx-auto px-6 flex justify-between items-center">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-1">
-          <span className="text-2xl font-bold text-slate-900 tracking-tight">
-            Betopia
-          </span>
-          <span className="text-2xl font-bold text-brand-bright-orange tracking-tight">
-            BTRP
-          </span>
+          <img src="/navbarLogo.png" alt="Logo" className="h-16 md:h-24" />
         </Link>
 
         {/* Desktop Navigation */}

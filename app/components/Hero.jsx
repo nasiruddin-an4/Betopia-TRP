@@ -1,20 +1,49 @@
 "use client";
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import Link from "next/link";
+import { Sparkles, Loader2 } from "lucide-react";
 import Image from "next/image";
 
 const Hero = () => {
+  const [content, setContent] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchContent = async () => {
+      try {
+        const res = await fetch("/api/content/hero");
+        const data = await res.json();
+        if (data.success) {
+          setContent(data.data);
+        }
+      } catch (err) {
+        console.error("Failed to fetch hero content:", err);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchContent();
+  }, []);
+
+  // Default content while loading
+  const defaultContent = {
+    badge: "Leading Tech Recruitment Program",
+    title: "Launch Your Tech Career that Fits Your Life",
+    subtitle:
+      "Join the region's most exclusive recruitment initiative. We don't just find jobs; we build careers through elite mentorship, high-impact projects, and global exposure.",
+  };
+
+  const data = content || defaultContent;
+
   return (
-    <section className="relative h-[80vh] flex items-center pt-32 pb-20 overflow-hidden bg-white">
+    <section className="relative min-h-[90vh] flex items-center pt-32 pb-20 overflow-hidden bg-white">
       {/* Decorative Background Elements */}
       <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[600px] h-[600px] bg-brand-bright-orange/10 rounded-full blur-3xl opacity-50" />
       <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-brand-red/10 rounded-full blur-3xl opacity-50" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           {/* Left Column: Text Content */}
           <div className="max-w-2xl text-left">
             <motion.div
@@ -27,9 +56,7 @@ const Hero = () => {
                 size={16}
                 className="text-brand-bright-orange font-bold"
               />
-              <span className="text-sm md:text-base">
-                Leading Tech Recruitment Program
-              </span>
+              <span className="text-sm md:text-base">{data.badge}</span>
             </motion.div>
 
             <motion.h1
@@ -38,9 +65,16 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-5xl md:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-8"
             >
-              Launch Your <br />
-              Tech Career that <br />
-              <span className="text-brand-bright-orange">Fits Your Life</span>
+              {data.title.split(" ").map((word, i) => (
+                <React.Fragment key={i}>
+                  {i === 4 && <br />}
+                  {i > 4 ? (
+                    <span className="text-brand-bright-orange">{word} </span>
+                  ) : (
+                    word + " "
+                  )}
+                </React.Fragment>
+              ))}
             </motion.h1>
 
             <motion.p
@@ -49,33 +83,26 @@ const Hero = () => {
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-slate-500 text-lg md:text-xl leading-relaxed mb-10"
             >
-              Join the region&apos;s most exclusive recruitment initiative. We
-              don&apos;t just find jobs; we build careers through elite
-              mentorship, high-impact projects, and global exposure.
+              {data.subtitle}
             </motion.p>
           </div>
 
           {/* Right Column: Image/Visuals */}
-          <div className="relative">
+          <div className="relative lg:pl-10">
             <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              className="relative z-10"
+              initial={{ opacity: 0, scale: 0.9, x: 20 }}
+              animate={{ opacity: 1, scale: 1.2, x: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
+              className="relative z-10 flex justify-center lg:justify-end"
             >
-              <div className="relative rounded-xl overflow-hidden border-8 border-white">
-                <Image
-                  src="/hero-image.png"
-                  alt="Tech Professionals Collaborating"
-                  width={800}
-                  height={1000}
-                  className="w-full h-full object-cover aspect-4/5 lg:aspect-auto"
-                  priority
-                />
-
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-linear-to-t from-slate-900/40 via-transparent to-transparent pointer-events-none" />
-              </div>
+              <Image
+                src="/BTRP-heroImg.png"
+                alt="Tech Professionals"
+                width={2000}
+                height={2000}
+                className="w-full max-w-[1200px] lg:max-w-none h-auto object-contain transform lg:scale-150"
+                priority
+              />
             </motion.div>
 
             {/* Background Decorative Blob for Image */}
