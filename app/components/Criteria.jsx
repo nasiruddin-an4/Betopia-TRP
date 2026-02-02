@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { CheckCircle2, GraduationCap, Zap, BookOpen } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { CheckCircle2, GraduationCap, Zap, BookOpen } from "lucide-react";
 
 const Criteria = () => {
   return (
@@ -12,27 +12,16 @@ const Criteria = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-24 items-center">
-
           {/* Left Side: Intro & Core Values */}
           <div className="lg:w-1/2">
-            <motion.span
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="inline-block px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-600 font-bold text-xs uppercase tracking-widest mb-6"
-            >
-              Selection Process
-            </motion.span>
-
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="text-4xl md:text-6xl font-black text-slate-900 mb-8 tracking-tight leading-[1.05]"
+              className="text-4xl md:text-6xl font-bold text-slate-900 mb-8 tracking-tight leading-[1.05]"
             >
-              Who are we <br />
-              looking for?
+              Who are we looking for?
             </motion.h2>
 
             <motion.p
@@ -42,7 +31,8 @@ const Criteria = () => {
               transition={{ delay: 0.2 }}
               className="text-slate-500 text-lg mb-12 leading-relaxed font-medium"
             >
-              We seek high-potential innovators who are ready to push boundaries and build scalable technology for the global market.
+              We seek high-potential innovators who are ready to push boundaries
+              and build scalable technology for the global market.
             </motion.p>
 
             <div className="space-y-4">
@@ -59,8 +49,12 @@ const Criteria = () => {
                   <GraduationCap size={28} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-900 text-lg">Academic Excellence</h4>
-                  <p className="text-sm text-slate-500 font-medium">Strong foundation in CSE.</p>
+                  <h4 className="font-bold text-slate-900 text-lg">
+                    Academic Excellence
+                  </h4>
+                  <p className="text-sm text-slate-500 font-medium">
+                    Strong foundation in CSE.
+                  </p>
                 </div>
               </motion.div>
 
@@ -77,8 +71,12 @@ const Criteria = () => {
                   <Zap size={28} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-slate-900 text-lg">Growth Mindset</h4>
-                  <p className="text-sm text-slate-500 font-medium">Fast learner & problem solver.</p>
+                  <h4 className="font-bold text-slate-900 text-lg">
+                    Growth Mindset
+                  </h4>
+                  <p className="text-sm text-slate-500 font-medium">
+                    Fast learner & problem solver.
+                  </p>
                 </div>
               </motion.div>
             </div>
@@ -92,16 +90,11 @@ const Criteria = () => {
             transition={{ duration: 0.6 }}
             className="lg:w-1/2 w-full"
           >
-            <div className="bg-[#0B1121] rounded-[3rem] p-10 md:p-14 text-white shadow-2xl shadow-slate-300/50 hover:shadow-slate-400/50 transition-shadow duration-500">
-
+            <div className="bg-[#023333] rounded-[2rem] p-10 md:p-14 text-white shadow-2xl shadow-slate-300/50 hover:shadow-slate-400/50 transition-shadow duration-500">
               <div className="flex items-center gap-5 mb-12">
-                <div className="relative">
-                  <div className="absolute inset-0 bg-indigo-500 rounded-full blur-[20px] opacity-40 animate-pulse"></div>
-                  <div className="w-12 h-12 rounded-full bg-indigo-500 flex items-center justify-center relative z-10">
-                    <div className="w-4 h-4 bg-white rounded-full"></div>
-                  </div>
-                </div>
-                <h3 className="text-3xl font-bold tracking-tight">Minimum Requirements</h3>
+                <h3 className="text-3xl font-bold tracking-tight">
+                  Minimum Requirements
+                </h3>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-10 mb-14">
@@ -111,30 +104,36 @@ const Criteria = () => {
                   "Exceptional logical reasoning & analytical capabilities",
                   "Strong grasp of Data Structures and Algorithm fundamentals",
                   "High proficiency in at least one modern programming stack",
-                  "Commitment to ownership and professional accountability"
+                  "Commitment to ownership and professional accountability",
                 ].map((req, i) => (
                   <div key={i} className="flex gap-4 items-start group">
-                    <CheckCircle2 className="text-emerald-500 shrink-0 mt-1 group-hover:scale-110 transition-transform" size={20} />
-                    <p className="text-slate-300 text-sm leading-relaxed group-hover:text-white transition-colors">{req}</p>
+                    <CheckCircle2
+                      className="text-emerald-500 shrink-0 mt-1 group-hover:scale-110 transition-transform"
+                      size={20}
+                    />
+                    <p className="text-slate-300 text-md leading-relaxed group-hover:text-white transition-colors">
+                      {req}
+                    </p>
                   </div>
                 ))}
               </div>
 
-              <div className="bg-[#1A2035] rounded-3xl p-8 flex gap-6 items-start border border-white/5 hover:border-white/10 transition-colors">
+              <div className="bg-[#1A2035] rounded-xl p-8 flex gap-6 items-start border border-white/5 hover:border-white/10 transition-colors">
                 <div className="w-14 h-14 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0">
                   <BookOpen size={28} />
                 </div>
                 <div>
-                  <h4 className="font-bold text-white mb-2 text-lg">Final-Semester Students Welcome</h4>
+                  <h4 className="font-bold text-white mb-2 text-lg">
+                    Final-Semester Students Welcome
+                  </h4>
                   <p className="text-slate-400 text-sm leading-relaxed">
-                    We value fresh talent. If you're graduating in the next 3–6 months, you are encouraged to apply.
+                    We value fresh talent. If you're graduating in the next 3–6
+                    months, you are encouraged to apply.
                   </p>
                 </div>
               </div>
-
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

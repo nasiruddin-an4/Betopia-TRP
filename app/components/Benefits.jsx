@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React from "react";
+import { motion } from "framer-motion";
 import {
   Banknote,
   Award,
@@ -10,51 +10,51 @@ import {
   Heart,
   TrendingUp,
   Globe,
-  ShieldCheck
-} from 'lucide-react';
+  ShieldCheck,
+} from "lucide-react";
 
 const benefits = [
   {
     icon: <Banknote size={24} className="text-white" />,
     title: "BDT 45,000 Salary",
     description: "Post-probation base salary for successful candidates.",
-    highlight: true
+    highlight: true,
   },
   {
     icon: <Award size={24} className="text-emerald-600" />,
     title: "Dual Festival Bonus",
-    description: "Standard semi-annual bonuses for all major festivals."
+    description: "Standard semi-annual bonuses for all major festivals.",
   },
   {
     icon: <PieChart size={24} className="text-emerald-600" />,
     title: "Profit Sharing",
-    description: "Annual bonus based on global company performance."
+    description: "Annual bonus based on global company performance.",
   },
   {
     icon: <Rocket size={24} className="text-emerald-600" />,
     title: "KPI Incentives",
-    description: "Merit-based bonuses tied to individual performance."
+    description: "Merit-based bonuses tied to individual performance.",
   },
   {
     icon: <Heart size={24} className="text-emerald-600" />,
     title: "Welfare Fund",
-    description: "Health, wellness, and grade-based corporate perks."
+    description: "Health, wellness, and grade-based corporate perks.",
   },
   {
     icon: <TrendingUp size={24} className="text-emerald-600" />,
     title: "Fast-Track Career",
-    description: "Accelerated promotions for high-potential talents."
+    description: "Accelerated promotions for high-potential talents.",
   },
   {
     icon: <Globe size={24} className="text-emerald-600" />,
     title: "Global Projects",
-    description: "Direct impact on international scale technologies."
+    description: "Direct impact on international scale technologies.",
   },
   {
     icon: <ShieldCheck size={24} className="text-emerald-600" />,
     title: "Direct Mentoring",
-    description: "1-on-1 guidance from principal engineering staff."
-  }
+    description: "1-on-1 guidance from principal engineering staff.",
+  },
 ];
 
 const Benefits = () => {
@@ -63,31 +63,27 @@ const Benefits = () => {
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.1
-      }
-    }
+        staggerChildren: 0.1,
+      },
+    },
   };
 
   const item = {
     hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
+    show: { opacity: 1, y: 0 },
   };
 
   return (
-    <section className="py-32 bg-slate-50 relative overflow-hidden" id="benefits">
+    <section
+      className="py-20 bg-slate-100 relative overflow-hidden"
+      id="benefits"
+    >
       {/* Background Decor */}
       <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-white rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
 
       <div className="container mx-auto px-6 relative z-10">
-
         {/* Section Header */}
         <div className="text-center mb-20">
-          <motion.div
-            initial={{ height: 0 }}
-            whileInView={{ height: '0.25rem' }} // h-1
-            viewport={{ once: true }}
-            className="w-16 bg-brand-red mx-auto mb-4 rounded-full"
-          />
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -96,7 +92,9 @@ const Benefits = () => {
             className="text-4xl md:text-6xl font-bold text-slate-900 mb-2 tracking-wide leading-[1.1]"
           >
             Our Program Offers Diverse <br />
-            <span className="text-brand-red">Benefits & Career Paths</span>
+            <span className="text-brand-bright-orange">
+              Benefits & Career Paths
+            </span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -121,30 +119,45 @@ const Benefits = () => {
             <motion.div
               key={index}
               variants={item}
-              className={`p-10 rounded-4xl flex flex-col items-start gap-6 transition-all duration-500 group cursor-default ${benefit.highlight
-                ? 'bg-brand-red hover:shadow-red-300 transform hover:-translate-y-2'
-                : 'bg-white hover:bg-white border border-transparent hover:border-slate-100 hover:-translate-y-2'
-                }`}
+              className={`p-10 rounded-2xl flex flex-col items-start gap-6 transition-all duration-500 group cursor-default ${
+                benefit.highlight
+                  ? "bg-brand-bright-orange hover:shadow-red-300 transform hover:-translate-y-2"
+                  : "bg-white hover:bg-brand-bright-orange border duration-200 border-transparent hover:text-white hover:border-slate-100 hover:-translate-y-2"
+              }`}
             >
-              <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110 ${benefit.highlight ? 'bg-white/20 text-white' : 'bg-white shadow-sm border border-slate-100 group-hover:bg-emerald-50 group-hover:border-emerald-100'
-                }`}>
+              <div
+                className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-transform duration-500 group-hover:scale-110 ${
+                  benefit.highlight
+                    ? "bg-white/20 text-white"
+                    : "bg-white border border-slate-200"
+                }`}
+              >
                 {benefit.icon}
               </div>
 
               <div>
-                <h3 className={`text-xl font-bold mb-3 ${benefit.highlight ? 'text-white' : 'text-slate-900'
-                  }`}>
+                <h3
+                  className={`text-xl font-bold mb-3 ${
+                    benefit.highlight
+                      ? "text-white"
+                      : "text-slate-900 group-hover:text-white duration-200"
+                  }`}
+                >
                   {benefit.title}
                 </h3>
-                <p className={`text-sm leading-relaxed font-medium ${benefit.highlight ? 'text-red-100' : 'text-slate-500'
-                  }`}>
+                <p
+                  className={`text-sm leading-relaxed font-medium ${
+                    benefit.highlight
+                      ? "text-red-100"
+                      : "text-slate-500 group-hover:text-white duration-200"
+                  }`}
+                >
                   {benefit.description}
                 </p>
               </div>
             </motion.div>
           ))}
         </motion.div>
-
       </div>
     </section>
   );

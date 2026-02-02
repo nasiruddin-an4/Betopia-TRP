@@ -1,14 +1,13 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Camera } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { Camera } from "lucide-react";
 
 const Culture = () => {
   return (
     <section className="py-32 bg-white" id="culture">
       <div className="container mx-auto px-6">
-
         {/* Header */}
         <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
           <motion.div
@@ -16,15 +15,7 @@ const Culture = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
           >
-            <div className="flex items-center gap-2 mb-4">
-              <div className="p-1.5 bg-indigo-50 rounded-lg text-indigo-600">
-                <Camera size={16} />
-              </div>
-              <span className="text-indigo-600 font-bold text-xs uppercase tracking-widest">
-                Culture & Community
-              </span>
-            </div>
-            <h2 className="text-4xl md:text-6xl font-black text-slate-900 tracking-tight leading-tight">
+            <h2 className="text-4xl md:text-6xl font-black text-brand-bright-orange tracking-tight leading-tight">
               Life Beyond <br />
               the Screen
             </h2>
@@ -36,16 +27,15 @@ const Culture = () => {
             transition={{ delay: 0.1 }}
             className="md:max-w-md text-slate-500 font-medium text-lg leading-relaxed"
           >
-            Work-life integration is at the heart of our culture. We build strong bonds through collaboration and celebration.
+            Work-life integration is at the heart of our culture. We build
+            strong bonds through collaboration and celebration.
           </motion.p>
         </div>
 
         {/* Grid Layout */}
         <div className="flex flex-col lg:flex-row gap-6 h-auto lg:h-[600px]">
-
           {/* Left Block (Grid of 4) */}
           <div className="flex-1 flex flex-col gap-6">
-
             {/* Row 1 */}
             <div className="flex flex-col md:flex-row gap-6 h-1/2">
               {/* Collaborative Hubs - Wide */}
@@ -63,7 +53,9 @@ const Culture = () => {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
                 <div className="absolute bottom-6 left-6">
-                  <h3 className="text-white font-bold text-lg">Collaborative Hubs</h3>
+                  <h3 className="text-white font-bold text-lg">
+                    Collaborative Hubs
+                  </h3>
                 </div>
               </motion.div>
 
@@ -82,7 +74,9 @@ const Culture = () => {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
                 <div className="absolute bottom-6 left-6">
-                  <h3 className="text-white font-bold text-lg">Focused Growth</h3>
+                  <h3 className="text-white font-bold text-lg">
+                    Focused Growth
+                  </h3>
                 </div>
               </motion.div>
             </div>
@@ -120,11 +114,12 @@ const Culture = () => {
                 />
                 <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-60 transition-opacity" />
                 <div className="absolute bottom-6 left-6">
-                  <h3 className="text-white font-bold text-lg">Project Milestones</h3>
+                  <h3 className="text-white font-bold text-lg">
+                    Project Milestones
+                  </h3>
                 </div>
               </motion.div>
             </div>
-
           </div>
 
           {/* Right Block (Tall Card) */}
@@ -153,7 +148,6 @@ const Culture = () => {
               </h3>
             </div>
           </motion.div>
-
         </div>
       </div>
     </section>

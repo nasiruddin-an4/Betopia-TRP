@@ -1,68 +1,89 @@
-'use client';
+"use client";
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowRight, Sparkles } from "lucide-react";
+import Link from "next/link";
+import Image from "next/image";
 
 const Hero = () => {
   return (
-    <div className="relative min-h-[90vh] flex flex-col items-center justify-center pt-42 pb-32 overflow-hidden bg-[#FFFCF8]"> {/* Warm off-white background */}
-
-      {/* Background Decor - keeping it very subtle as per image */}
-      <div className="absolute inset-0 bg-radial-[at_50%_50%] from-white via-[#fffafa] to-[#fff5f5] opacity-80" />
+    <section className="relative h-[80vh] flex items-center pt-32 pb-20 overflow-hidden bg-white">
+      {/* Decorative Background Elements */}
+      <div className="absolute top-0 right-0 -translate-y-1/2 translate-x-1/2 w-[600px] h-[600px] bg-brand-bright-orange/10 rounded-full blur-3xl opacity-50" />
+      <div className="absolute bottom-0 left-0 translate-y-1/2 -translate-x-1/2 w-[500px] h-[500px] bg-brand-red/10 rounded-full blur-3xl opacity-50" />
 
       <div className="container mx-auto px-6 relative z-10">
-        <div className="relative max-w-5xl mx-auto flex flex-col items-center text-center pt-20">
-          {/* Headline */}
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-6xl md:text-8xl lg:text-[100px] font-bold text-slate-900 leading-[1.1] mb-8"
-          >
-            Launch Your <br />
-            Tech Career that <br />
-            <span className="text-brand-red font-black">First Your Life</span>
-          </motion.h1>
-
-          {/* Subtext */}
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="text-slate-500 text-lg md:text-xl mb-8 max-w-3xl mx-auto leading-relaxed opacity-90"
-          >
-            Join the most structured recruitment program in the region. We identify high-potential graduates and nurture them into global tech leaders through hands-on mentorship and high-impact projects.
-          </motion.p>
-
-          {/* Buttons */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-6 mb-24"
-          >
-            <motion.a
-              href="#apply"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              className="bg-brand-red text-white px-10 py-5 rounded-2xl font-bold text-xl transition-all duration-300 flex items-center justify-center gap-3 min-w-[240px]"
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          {/* Left Column: Text Content */}
+          <div className="max-w-2xl text-left">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-50 border border-slate-100 text-slate-600 font-medium mb-6"
             >
-              Start Application <Sparkles size={22} />
-            </motion.a>
-            <motion.a
-              href="#learn-more"
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
-              className="bg-white text-slate-900 border-2 border-slate-100 px-10 py-5 rounded-2xl font-bold text-xl hover:border-slate-200 hover:bg-slate-50 transition-all duration-300 flex items-center justify-center gap-3 min-w-[240px] shadow-sm"
-            >
-              Learn More <ArrowRight size={22} />
-            </motion.a>
-          </motion.div>
+              <Sparkles
+                size={16}
+                className="text-brand-bright-orange font-bold"
+              />
+              <span className="text-sm md:text-base">
+                Leading Tech Recruitment Program
+              </span>
+            </motion.div>
 
+            <motion.h1
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="text-5xl md:text-7xl font-extrabold text-slate-900 leading-[1.1] mb-8"
+            >
+              Launch Your <br />
+              Tech Career that <br />
+              <span className="text-brand-bright-orange">Fits Your Life</span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.2 }}
+              className="text-slate-500 text-lg md:text-xl leading-relaxed mb-10"
+            >
+              Join the region&apos;s most exclusive recruitment initiative. We
+              don&apos;t just find jobs; we build careers through elite
+              mentorship, high-impact projects, and global exposure.
+            </motion.p>
+          </div>
+
+          {/* Right Column: Image/Visuals */}
+          <div className="relative">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.8 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.8 }}
+              className="relative z-10"
+            >
+              <div className="relative rounded-xl overflow-hidden border-8 border-white">
+                <Image
+                  src="/hero-image.png"
+                  alt="Tech Professionals Collaborating"
+                  width={800}
+                  height={1000}
+                  className="w-full h-full object-cover aspect-4/5 lg:aspect-auto"
+                  priority
+                />
+
+                {/* Overlay Gradient */}
+                <div className="absolute inset-0 bg-linear-to-t from-slate-900/40 via-transparent to-transparent pointer-events-none" />
+              </div>
+            </motion.div>
+
+            {/* Background Decorative Blob for Image */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-brand-red/5 rounded-full blur-3xl -z-10" />
+          </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 
